@@ -37,7 +37,8 @@
     "npm:@quintinshaw/pi-dynamic-workflows",
     "npm:pi-caveman",
     "npm:pi-ask-user",
-    "npm:pi-otel"
+    "npm:pi-otel",
+    "npm:@specode/pi-subscription-usage"
   ],
   "extensions": [
     "-builtin:mcp"
