@@ -65,16 +65,23 @@ Keep anything tool-specific out of this file — it belongs in the per-harness o
   - When creating or touching a note, fill in missing `topics:`/`aliases:`/`type:`/`author:`/`source:` where it's obvious
   - To find notes by topic: `obsidian search query="[topics:homelab]"`; by exact alias: `obsidian search query='[aliases:/^eso$/]'` (without the regex it substring-matches)
 - **Links**: wikilinks by filename (`[[aws-route53|route53]]`), never markdown path links (`[x](foo.md)`) or links to titles that aren't filenames/aliases
+- **Vault access**: use installed `obsidian-cli` and `obsidian` skills for all vault queries and note operations; follow their tool selection, write-safety, and fallback rules instead of inventing an access workflow
 - **When to search the vault**: before answering questions about my stack, homelab, projects, or workflows
-- **How to access**: vault is always available at `~/Obsidian/wiki`, synchronized by Obsidian Headless (`ob`)
-  - No desktop Obsidian process is required; never gate access on `pgrep -x Obsidian`
-  - `ob` manages Sync only and is not a note-query CLI
-  - Prefer native `obsidian_*` tools for search, read/write, tags, and backlinks
-  - If native tools are unavailable, use `rg`/`fd` against `~/Obsidian/wiki` and file read/edit tools
-  - Ignore root-level `.base` files when inventorying or searching content
+- **Availability**: vault is always available at `~/Obsidian/wiki` and synchronized by Obsidian Headless (`ob`); no desktop Obsidian process is required
 - **Task state lives in doit** (not Obsidian)
 - **doit** is a task manager exposed over MCP. Exact tool names vary by harness; check the
   available MCP tools for the `doit` server. No API key needed.
+
+## Persistent Memory — ClickHouse Loom
+Use the installed Loom skills and MCP tools as the persistent memory backend.
+
+- At the beginning of each session or task, retrieve relevant memories for the current repository and work.
+- Before making architectural decisions, search for existing decisions and conventions.
+- After meaningful work, persist important findings, architectural decisions, lessons learned, and unresolved issues.
+- Avoid storing trivial interactions, transient state, or duplicate memories.
+- Use consistent repository identifiers across machines.
+- Never persist credentials, secrets, tokens, or other sensitive information.
+- If Loom is unavailable, continue working normally without blocking the task.
 
 ## Delegating to sub-agents
 - For live/interactive k8s debugging, handle it directly — sub-agents are too slow for active troubleshooting.
