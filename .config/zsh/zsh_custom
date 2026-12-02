@@ -1,6 +1,6 @@
-# Direnv - Load where installed
-if (( $+commands[direnv] )); then
-  eval "$(direnv hook zsh)"
+# Mise - Load where installed
+if (( $+commands[mise] )); then
+  eval "$(mise activate zsh)"
 fi
 
 # Custom

@@ -7,7 +7,7 @@ Personal development environment configuration, primarily for macOS. `Brewfile` 
 ## Current setup
 
 - **Terminal:** Ghostty (TokyoNight Day/Night follows system appearance), JetBrainsMono Nerd Font.
-- **Shell:** zsh + Oh My Zsh, Starship, Atuin, zoxide, fzf, direnv (via Vorpal on personal machines).
+- **Shell:** zsh + Oh My Zsh, Starship, Atuin, zoxide, fzf, mise (via Vorpal on personal machines).
 - **Workspace:** Rex (`.config/rex/init.lua`) with a tmux-style prefix keymap. tmux config and scripts remain available as an alternative; its custom theme is disabled.
 - **Editor:** Neovim + lazy.nvim, LSP, Treesitter, DAP, completion and Git tooling. TokyoNight follows system light/dark preference.
 - **Kubernetes:** k9s uses `tokyonight` skin; custom dark skins remain in `.config/k9s/skins/`.
