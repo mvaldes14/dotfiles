@@ -1,1 +1,0 @@
-/home/mvaldes/git/dotfiles/ai/shared/AGENTS.md

@@ -65,9 +65,6 @@ Keep anything tool-specific out of this file — it belongs in the per-harness o
   - When creating or touching a note, fill in missing `topics:`/`aliases:`/`type:`/`author:`/`source:` where it's obvious
   - To find notes by topic: `obsidian search query="[topics:homelab]"`; by exact alias: `obsidian search query='[aliases:/^eso$/]'` (without the regex it substring-matches)
 - **Links**: wikilinks by filename (`[[aws-route53|route53]]`), never markdown path links (`[x](foo.md)`) or links to titles that aren't filenames/aliases
-- **Vault access**: use installed `obsidian-cli` and `obsidian` skills for all vault queries and note operations; follow their tool selection, write-safety, and fallback rules instead of inventing an access workflow
-- **When to search the vault**: before answering questions about my stack, homelab, projects, or workflows
-- **Availability**: vault is always available at `~/Obsidian/wiki` and synchronized by Obsidian Headless (`ob`); no desktop Obsidian process is required
 - **Task state lives in doit** (not Obsidian)
 - **doit** is a task manager exposed over MCP. Exact tool names vary by harness; check the
   available MCP tools for the `doit` server. No API key needed.
@@ -95,9 +92,9 @@ Use the installed Loom skills and MCP tools as the persistent memory backend.
 - Check for required env vars at the start of any skill/command that calls external APIs (non-MCP).
 
 ## Knowledge Base
-Maintain the log at: `~/Obsidian/wiki/Work/{YYYY-MM}-log.md`, one file per month, entries appended at the bottom in date order. Covers both work and homelab fixes. High bar, not a session transcript — most sessions should end with nothing logged.
+When explicitly asked to log a fix, use: `~/Obsidian/wiki/Work/{YYYY-MM}-log.md`, one file per month, with entries appended at the bottom in date order. Covers both work and homelab fixes. Never create log entries automatically.
 
-**Default is: don't log.** Only write an entry when ALL of these hold:
+Only write an entry when ALL of these hold:
 - Root cause was non-obvious and cost real investigation (>30 min of actual debugging, not just a long session)
 - Future-me would burn that time again without the note
 - It isn't recoverable from the code, config, git history, or upstream docs
@@ -105,8 +102,6 @@ Maintain the log at: `~/Obsidian/wiki/Work/{YYYY-MM}-log.md`, one file per month
 **Never log:** setup or install steps, tool configuration that already lives in a config file, "how I wired X up" walkthroughs, anything re-derivable by reading the file just edited, typos, one-offs.
 
 **Monthly log only.** Do not create notes in `Resources/` or elsewhere in the vault unless explicitly asked. No new docs as a side effect of finishing a task.
-
-Borderline? Ask "worth logging?" instead of writing.
 
 **Format:** if the month's file doesn't exist, create it with frontmatter `name: Fix log <Month> <YYYY>` and `type: log`. Then append one entry. The `^YYYY-MM-DD` block ID is how other notes link to it (`[[YYYY-MM-log#^YYYY-MM-DD|<label>]]`). A second entry on the same day uses `^YYYY-MM-DD-2`. Use `###` or deeper for headings inside the entry. `Related:` links the existing topic notes for the component (e.g. `[[cilium]]`, `[[argocd]]`) so the fix shows up in their backlinks; omit it if none exist. Keep the blank line after the block ID, or the ID stops working.
 ```
@@ -121,4 +116,3 @@ Why: root cause if known
 ```
 
 After logging, confirm with "📝 Logged to history in obsidian".
-At session start, surface any fixes or relevant entries to the current task from the vault.
