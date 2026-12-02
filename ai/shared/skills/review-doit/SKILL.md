@@ -1,4 +1,5 @@
 ---
+name: review-doit
 description: Reviews all doit tasks for hygiene, prioritization, and actionability
 allowed-tools: mcp__doit__list_tasks, mcp__doit__get_today_tasks, mcp__doit__get_overdue_tasks, mcp__doit__list_projects, mcp__doit__update_task, mcp__doit__delete_task
 ---

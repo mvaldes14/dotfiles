@@ -1,4 +1,5 @@
 ---
+name: work-task
 description: Pick up a code-related doit task, load its Obsidian spec if it has one, dispatch a subagent to implement it in an isolated worktree, and open a PR for review. Use when the user says "work task <id or search>", "pick up that ticket", or points at a doit task to be implemented.
 allowed-tools: mcp__doit__get_task, mcp__doit__list_tasks, mcp__doit__update_task, mcp__doit__update_subtask, mcp__doit__store_task_ai_result, Read, Write, Edit, Bash, Grep, Glob, WebFetch, Agent
 ---

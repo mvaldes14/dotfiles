@@ -1,4 +1,5 @@
 ---
+name: monthly-journal-review
 description: Synthesizes the work journal into a monthly summary
 ---
 
