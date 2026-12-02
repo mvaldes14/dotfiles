@@ -5,7 +5,6 @@ context file:
 - Claude Code — `~/.claude/AGENTS.md` (imported by `~/.claude/CLAUDE.md`)
 - Codex — `~/.codex/AGENTS.md`
 - pi — `~/.pi/agent/AGENTS.md`
-- opencode — `~/.config/opencode/AGENTS.md` (not otherwise wired up yet)
 
 Keep anything tool-specific out of this file — it belongs in the per-harness overlay.
 

@@ -97,7 +97,6 @@ main() {
   link_file "$SHARED_DIR/AGENTS.md" "$HOME/.claude/AGENTS.md"
   link_file "$SHARED_DIR/AGENTS.md" "$HOME/.codex/AGENTS.md"
   link_file "$SHARED_DIR/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
-  link_file "$SHARED_DIR/AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
 
   # Shared Agent Skills. Per-skill symlinks keep installer-managed skills intact.
   link_skill_dir "$HOME/.agents/skills"

@@ -13,7 +13,7 @@ Personal development environment configuration, primarily for macOS. `Brewfile` 
 - **Kubernetes:** k9s uses `tokyonight` skin; custom dark skins remain in `.config/k9s/skins/`.
 - **CLI:** lazygit uses default terminal colors; bat selects light/dark syntax theme automatically; Starship uses terminal foreground for Kubernetes, Helm and Lua prompt segments.
 - **Window management:** Aerospace on macOS. GlazeWM and Hyprland configs remain for other environments.
-- **AI:** pi, Claude Code, Codex and opencode share `ai/shared/AGENTS.md` and reusable skills; harness-specific settings live under `ai/` or `.config/opencode/`.
+- **AI:** pi, Claude Code and Codex share `ai/shared/AGENTS.md` and reusable skills; harness-specific settings live under `ai/`.
 
 ### AI Agents (`ai/`)
 Layout is `ai/shared/` (vendor-neutral) + one dir per harness. `ai/bootstrap.sh`
@@ -21,7 +21,7 @@ links shared config to harness paths without replacing existing regular files.
 
 | Source | Deployed to | Consumed by |
 |---|---|---|
-| `ai/shared/AGENTS.md` | `~/.agents/AGENTS.md`, `~/.claude/AGENTS.md`, `~/.codex/AGENTS.md`, `~/.pi/agent/AGENTS.md`, `~/.config/opencode/AGENTS.md` | shared context (Claude Code via `CLAUDE.md` import) |
+| `ai/shared/AGENTS.md` | `~/.agents/AGENTS.md`, `~/.claude/AGENTS.md`, `~/.codex/AGENTS.md`, `~/.pi/agent/AGENTS.md` | shared context (Claude Code via `CLAUDE.md` import) |
 | `ai/shared/skills/<name>` | `~/.claude/skills/<name>`, `~/.codex/skills/<name>`, `~/.agents/skills/<name>` (per-skill) | Claude Code, Codex, pi (`~/.agents` is pi's native path) |
 | `ai/pi/models.json` | `~/.pi/agent/models.json` | pi — custom model provider endpoints |
 | `ai/pi/settings.json` | `~/.pi/agent/settings.json` | pi — theme, TUI, packages, warnings |
@@ -36,7 +36,7 @@ Harness-specific personas live in `ai/claude/agents/` and `ai/pi/agents/`; schem
 
 ## Other configs and scripts
 
-- `.config/opencode/`: opencode agent config; `.config/tmux/`: optional tmux keybindings/plugins (custom theme source commented out).
+- `.config/tmux/`: optional tmux keybindings/plugins (custom theme source commented out).
 - `.config/nvim/`: Lua Neovim config with LSP, DAP, Treesitter, completion, Git and Obsidian integrations.
 - `.aws/config`, `.ssh/config`: cloud and SSH client settings.
 - `scripts/tmux-*`: tmux session helpers; `scripts/jws-*`: JWS helpers.

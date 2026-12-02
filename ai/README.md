@@ -43,7 +43,6 @@ The script is idempotent. It links only agent config that should be source-contr
 | `shared/AGENTS.md` | `~/.claude/AGENTS.md` | Imported by `~/.claude/CLAUDE.md` |
 | `shared/AGENTS.md` | `~/.codex/AGENTS.md` | Codex global context |
 | `shared/AGENTS.md` | `~/.pi/agent/AGENTS.md` | Pi agent context location |
-| `shared/AGENTS.md` | `~/.config/opencode/AGENTS.md` | opencode global context |
 | `shared/skills/<name>` | `~/.agents/skills/<name>` | Pi discovers `~/.agents/skills`; per-skill links allow third-party skills to coexist |
 | `shared/skills/<name>` | `~/.claude/skills/<name>` | Claude Code skills |
 | `shared/skills/<name>` | `~/.codex/skills/<name>` | Codex skills |
@@ -64,5 +63,5 @@ The script is idempotent. It links only agent config that should be source-contr
 
 - Put reusable, harness-agnostic instructions in `shared/AGENTS.md`.
 - Put task workflows in `shared/skills/<name>/SKILL.md` using the Agent Skills standard.
-- Put harness-specific behavior in the matching harness directory (`claude/`, `pi/`, future `codex/`, `opencode/`).
+- Put harness-specific behavior in the matching harness directory (`claude/`, `pi/`, future `codex/`).
 - Keep one canonical source per file; deployed locations should be symlinks.
