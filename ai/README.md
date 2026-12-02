@@ -20,7 +20,7 @@ ai/
 │   └── *status_line.sh
 └── pi/
     ├── agents/               # Pi subagent/persona definitions
-    ├── mcp-adapter.json      # pi-mcp-adapter server config
+    ├── mcp.json              # Pi built-in MCP server config
     ├── models.json           # Pi model/provider config
     └── settings.json         # Pi UI and package settings
 ```
@@ -50,7 +50,7 @@ The script is idempotent. It links only agent config that should be source-contr
 | `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | Claude Code-specific instructions |
 | `claude/settings.json` | `~/.claude/settings.json` | Claude Code settings |
 | `claude/agents/<name>.md` | `~/.claude/agents/<name>.md` | Claude Code subagents |
-| `pi/mcp-adapter.json` | `~/.pi/agent/mcp-adapter.json` | pi-mcp-adapter server config |
+| `pi/mcp.json` | `~/.pi/agent/mcp.json` | Pi built-in MCP server config |
 | `pi/models.json` | `~/.pi/agent/models.json` | Pi model/provider config |
 | `pi/settings.json` | `~/.pi/agent/settings.json` | Pi UI and package settings |
 | `pi/agents/<name>.md` | `~/.pi/agent/agents/<name>.md` | Pi custom subagents |

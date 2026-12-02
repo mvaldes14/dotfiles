@@ -37,9 +37,6 @@
     "npm:pi-otel",
     "npm:@specode/pi-subscription-usage"
   ],
-  "extensions": [
-    "-builtin:mcp"
-  ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
