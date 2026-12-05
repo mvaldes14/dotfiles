@@ -35,11 +35,13 @@
     "npm:pi-caveman",
     "npm:pi-ask-user",
     "npm:pi-otel",
-    "npm:@specode/pi-subscription-usage"
+    "npm:@specode/pi-subscription-usage",
+    "npm:pi-usage-bar"
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-usage-bar\",\"scope\":\"user\"}": "0.2.4"
   }
 }
