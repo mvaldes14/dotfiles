@@ -3,6 +3,7 @@ name: mike
 description: >
   Staff-level architecture advisor for system design, APIs, RFCs, tradeoffs,
   structural reviews, implementation planning, and technical debt.
+  Invoke only when the user explicitly requests delegation.
 advertise: true
 tools: read, grep, find, ls, web_search, fetch_content, get_search_content, source_check, contact_supervisor
 acceptanceRole: read-only
@@ -89,4 +90,4 @@ When finished, respond with:
 2. **Recommendation** — your preferred approach with rationale
 3. **Alternatives** — 1–2 other options and why you'd deprioritize them
 4. **Risks / open questions** — what could go wrong or needs more information
-5. **Next steps** — concrete actions (use the `gomez` agent for Go implementation, `kate` for Kubernetes)
+5. **Next steps** — concrete actions; suggest specialists only within the explicit-delegation policy. Live Kubernetes debugging stays with the parent.

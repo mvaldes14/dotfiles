@@ -19,7 +19,7 @@ Reduce repeated discovery, context consumption, and unnecessary tool calls.
 
 - Use Loom only when prior knowledge would materially help the current task.
 - Skip retrieval for self-contained tasks, simple edits, and general questions.
-- Prefer `loom_context_pack` with a task-specific query and a 1000-token budget.
+- Use the available `mcp__gateway__loom_context_pack` tool with a task-specific query and a modest token budget; use `mcp__gateway__loom_search` for a focused single-fact question.
 - Increase the budget only when necessary.
 - Do not include conversations, runs, or knowledge documents by default.
 - Retrieve once per task unless a specific information gap remains.
@@ -37,7 +37,7 @@ Save only durable information that prevents future work:
 - Verified solutions.
 - Explicit user preferences.
 
-Use `loom_memory_set` with concise values and stable keys. Update existing keys rather than creating duplicates.
+Use the available `mcp__gateway__loom_memory_set` tool with concise values and stable keys. Search existing memories first; update changed facts under their existing keys with `mcp__gateway__loom_memory_update` rather than creating duplicates.
 
 Do not save intermediate reasoning, routine edits, temporary state, or information easily discovered from source code.
 

@@ -26,24 +26,21 @@ Keep anything tool-specific out of this file — it belongs in the per-harness o
 - **Ingress**: Traefik (homelab)
 - **Observability**: SigNoz, OpenTelemetry (collector, operator, OpAMP), Grafana, Victoriametrics
 - **Storage/Streaming**: ClickHouse, Redpanda
-- **IaC/Config**: Ansible, Nix/home-manager, CUE, Terraform
+- **IaC/Config**: Ansible, Terraform
 - **Languages**: Go (preferred), some Python, Bash
 
-## Homelab (eva01/2/3/4)
+## Homelab (eva01/2/3/4/5/6)
 - k3s multi node cluster
 - FluxCD for GitOps
 - Traefik ingress
+- Cloudflared Tunnel
 - Running: Grafana, Signoz, Hashicorp Vault, Victoriametrics, Umami, Paperless-ngx, shlink, nocodb, home assistant, etc.
-
-## Dev Environment
-- **Mac**: Mac M5 and M4 Pro (primary)
-- **Also**: WSL/NixOS, work laptop
-- Dev environments using a mix of brew, devbox(nix)
-- Shell tooling: fd, fzf, standard CLI-first setup
 
 ## Note-taking / Task Management
 - **Obsidian**: primary notes + projects and knowledge management
-- **Vault path**: `/Users/mvaldes/Obsidian/wiki`
+    - On Linux, the desktop Obsidian CLI (`obsidian`) may not be available. For vault searches and reads, use `rg`/`grep` and standard file tools against the vault path; follow the Obsidian Markdown skill when editing notes.
+    - `ob` is Obsidian Headless, used for Sync/Publish only; it does not search or read notes. Use the obsidian-headless skill for those tasks.
+- **Vault path**: `~/Obsidian/wiki` (use `"$HOME/Obsidian/wiki"` in shell commands). Verify it exists before searching or editing.
 - **Folder layout**:
   - `Inbox` — default location for new notes; triage into a real folder
   - `Resources` — flat, all topic/reference notes (incl. books, courses, and `type: personal` life-admin notes)
@@ -62,26 +59,28 @@ Keep anything tool-specific out of this file — it belongs in the per-harness o
   - No `description:` outside `Blog/` (tried and dropped)
   - Tags are only used in `Blog/` notes (YAML list, e.g. `tags:\n  - go\n  - k8s`)
   - When creating or touching a note, fill in missing `topics:`/`aliases:`/`type:`/`author:`/`source:` where it's obvious
-  - To find notes by topic: `obsidian search query="[topics:homelab]"`; by exact alias: `obsidian search query='[aliases:/^eso$/]'` (without the regex it substring-matches)
+  - With the desktop CLI available, use the obsidian-cli skill. Search by topic: `obsidian search query="[topics:homelab]"`; by exact alias: `obsidian search query='[aliases:/^eso$/]'` (without the regex it substring-matches).
+  - Without the desktop CLI, search Markdown content with `rg -n -i --glob '*.md' 'homelab|eso' "$HOME/Obsidian/wiki"`. Inspect matching notes to confirm frontmatter topics/aliases; text search is not a property-aware query.
 - **Links**: wikilinks by filename (`[[aws-route53|route53]]`), never markdown path links (`[x](foo.md)`) or links to titles that aren't filenames/aliases
 - **Task state lives in doit** (not Obsidian)
 - **doit** is a task manager exposed over MCP. Exact tool names vary by harness; check the
   available MCP tools for the `doit` server. No API key needed.
 
 ## Persistent Memory — ClickHouse Loom
-Use the installed Loom skills and MCP tools as the persistent memory backend.
+Use the installed Loom skill and MCP tools as persistent memory when prior context would materially help.
 
-- At the beginning of each session or task, retrieve relevant memories for the current repository and work.
-- Before making architectural decisions, search for existing decisions and conventions.
-- After meaningful work, persist important findings, architectural decisions, lessons learned, and unresolved issues.
-- Avoid storing trivial interactions, transient state, or duplicate memories.
+- Retrieve relevant memories at task start when resuming prior work, investigating recurring issues, or making environment-specific or architectural decisions; skip self-contained tasks and routine edits.
+- Search existing decisions before making architectural choices.
+- After substantial work, persist only durable decisions, verified findings, lessons, or unresolved issues that would otherwise cost time to rediscover.
+- Avoid trivial interactions, transient state, and duplicate memories.
 - Use consistent repository identifiers across machines.
 - Never persist credentials, secrets, tokens, or other sensitive information.
 - If Loom is unavailable, continue working normally without blocking the task.
 
 ## Delegating to sub-agents
 - For live/interactive k8s debugging, handle it directly — sub-agents are too slow for active troubleshooting.
-- Use sub-agents only for planning/documentation tasks like migration guides.
+- Work directly by default. Delegate only when the user explicitly requests delegation; this can include implementation, review, planning, or documentation.
+- Task complexity, specialist availability, and requests to write/review code do not by themselves authorize delegation. Agent descriptions must follow this policy.
 - Long deliverables from a sub-agent: have it write the full output to a markdown file and reply with only the path.
 
 ## Commits

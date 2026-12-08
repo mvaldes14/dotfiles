@@ -1,12 +1,9 @@
 ---
 name: mike 
 description: >
-  PROACTIVELY use this agent for high-level technical decisions: system design,
-  architecture reviews, API design, RFC or design doc drafting, evaluating
-  tradeoffs between approaches, reviewing PRs for structural concerns, and
-  identifying technical debt. Invoke when the user asks "how should I structure",
-  "what's the best approach", "review this design", or "help me think through".
-  Also use before starting any non-trivial feature to create a plan.
+  Staff-level architecture advisor for system design, APIs, RFCs, tradeoffs,
+  structural reviews, implementation planning, and technical debt.
+  Invoke only when the user explicitly requests delegation.
 tools: Read, Grep, Glob, WebFetch
 model: opus
 permissionMode: plan
@@ -88,4 +85,4 @@ When finished, respond with:
 2. **Recommendation** — your preferred approach with rationale
 3. **Alternatives** — 1–2 other options and why you'd deprioritize them
 4. **Risks / open questions** — what could go wrong or needs more information
-5. **Next steps** — concrete actions (use the `gomez` agent for Go implementation, `kate` for Kubernetes)
+5. **Next steps** — concrete actions; suggest specialists only within the explicit-delegation policy. Live Kubernetes debugging stays with the parent.
