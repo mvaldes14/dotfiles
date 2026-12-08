@@ -29,3 +29,7 @@ flake.lock
 
 # k9s - per-cluster local state (contexts, favorites, benchmarks)
 .config/k9s/clusters/
+
+# AWS
+.aws/cli/*
+.aws/sso/*
