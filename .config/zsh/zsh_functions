@@ -6,17 +6,44 @@ addToPath() {
   esac
 }
 
-# Change AWS Profiles
+# Select AWS profile. Pass profile name directly, or "-" to clear it.
 awsp() {
-  file=$(cat ~/.aws/config | grep '\[' | sed 's/\[//g' | sed 's/\]//g' | sed 's/^profile //g')
-  profile=$(echo "$file" | fzf --height 40% --layout=reverse --border --preview "echo {}" --preview-window=up:1:hidden)
-  if [ -n "$profile" ]; then
-    echo "Changing Profile to $profile"
-    export AWS_PROFILE="$profile"
-    export AWS_DEFAULT_PROFILE="$profile"
-  else
-    echo "No profile selected"
+  local profile profiles
+
+  if [[ "$1" == "-" ]]; then
+    unset AWS_PROFILE AWS_DEFAULT_PROFILE
+    echo "AWS profile cleared"
+    return
   fi
+
+  profiles=$(command aws configure list-profiles) || return 1
+
+  if [[ -n "$1" ]]; then
+    if ! printf '%s\n' "$profiles" | grep -Fxq -- "$1"; then
+      echo "Unknown AWS profile: $1" >&2
+      return 1
+    fi
+    profile="$1"
+  else
+    profile=$(printf '%s\n' "$profiles" | command fzf \
+      --no-preview \
+      --height 40% \
+      --layout=reverse \
+      --border \
+      --prompt='AWS profile> ' \
+      --header="Current: ${AWS_PROFILE:-none}")
+  fi
+
+  if [[ -z "$profile" ]]; then
+    echo "No profile selected"
+    return 1
+  fi
+
+  # Explicit credentials override profiles in AWS credential precedence.
+  unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
+  unset AWS_SECURITY_TOKEN AWS_CREDENTIAL_EXPIRATION AWS_DEFAULT_PROFILE
+  export AWS_PROFILE="$profile"
+  echo "AWS profile: $AWS_PROFILE"
 }
 
 # List open PRs created by the user
