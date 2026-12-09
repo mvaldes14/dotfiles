@@ -58,6 +58,7 @@ Keep anything tool-specific out of this file — it belongs in the per-harness o
   - `aliases:` for the other names you'd actually search for: acronyms, product names, the error/symptom (e.g. `eso`, `pkce`, `mtu blackhole`). Also what makes `[[Title]]`-style links resolve
   - No `description:` outside `Blog/` (tried and dropped)
   - Tags are only used in `Blog/` notes (YAML list, e.g. `tags:\n  - go\n  - k8s`)
+  - `loom: true` marks a note for ingestion into Loom as agent knowledge base (durable runbooks, investigations, fix logs, homelab/stack notes; no personal or generic course notes). Loom notes must not contain customer names, tenant slugs, customer hostnames/emails, or credentials: write them as `customer-a`, `tenant-01`, `<token>`. Support journals (`type: support`) never go to Loom
   - When creating or touching a note, fill in missing `topics:`/`aliases:`/`type:`/`author:`/`source:` where it's obvious
   - With the desktop CLI available, use the obsidian-cli skill. Search by topic: `obsidian search query="[topics:homelab]"`; by exact alias: `obsidian search query='[aliases:/^eso$/]'` (without the regex it substring-matches).
   - Without the desktop CLI, search Markdown content with `rg -n -i --glob '*.md' 'homelab|eso' "$HOME/Obsidian/wiki"`. Inspect matching notes to confirm frontmatter topics/aliases; text search is not a property-aware query.

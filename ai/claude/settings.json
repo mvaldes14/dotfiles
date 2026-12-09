@@ -74,16 +74,27 @@
     "type": "command",
     "command": "~/git/dotfiles/ai/claude/status_line.sh"
   },
-  "subagentStatusLine": {
-    "type": "command",
-    "command": "~/git/dotfiles/ai/claude/subagent_status_line.sh"
-  },
   "enabledPlugins": {
-    "gopls-lsp@claude-plugins-official": true
+    "gopls-lsp@claude-plugins-official": true,
+    "loom@loom": true
   },
-  "extraKnownMarketplaces": {},
+  "extraKnownMarketplaces": {
+    "loom": {
+      "source": {
+        "source": "github",
+        "repo": "ClickHouse/loom"
+      }
+    }
+  },
   "spinnerTipsEnabled": false,
   "effortLevel": "high",
+  "pluginConfigs": {
+    "loom@loom": {
+      "options": {
+        "server_url": "https://loom.int.mvaldes.dev"
+      }
+    }
+  },
   "tui": "fullscreen",
   "voice": {
     "enabled": true,
