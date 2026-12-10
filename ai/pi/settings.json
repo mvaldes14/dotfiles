@@ -1,8 +1,8 @@
 {
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-5.6-sol",
+  "defaultModel": "gpt-6-luna",
   "theme": "light/dark",
-  "hideThinkingBlock": true,
+  "hideThinkingBlock": false,
   "quietStartup": true,
   "lastChangelogVersion": "1.7.0",
   "outputPad": 0,

@@ -2,6 +2,11 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+-- Rex terminals expose the macOS clipboard through OSC 52.
+if vim.env.TERM == "xterm-rex" then
+  vim.g.clipboard = "osc52"
+end
+
 local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(lazypath) then
   vim.fn.system {
