@@ -59,6 +59,13 @@ The script is idempotent. It links only agent config that should be source-contr
 - Auth, session, state, cache, history, and database files.
 - Third-party installer-managed skills. The bootstrap script links shared skills per-skill so those can coexist.
 
+## Code task and PR workflow
+
+- `plan-work` creates the approved Doit brief, including scope, verification, dependencies and desired delivery.
+- `code-task DO-123` is local-only by default. Explicitly request "implement DO-123 and open a draft PR" for task-scoped PR delivery in an isolated up-to-date worktree.
+- `pr-maintenance` handles CI failures, review feedback (including PR-Agent) and stale/conflicting branches for an existing PR. Example: "Maintain PR #123 and push scoped fixes; you may rebase its agent-owned branch with force-with-lease." Without write authorization it reports only.
+- The user remains responsible for approving merges and deployments. Delegation and published-branch rewrites require explicit authorization. No webhook, scheduler or Rex watcher is installed by these skills; they can be invoked manually or by a future authorized runner with the appropriate task scope.
+
 ## Guidelines
 
 - Put reusable, harness-agnostic instructions in `shared/AGENTS.md`.

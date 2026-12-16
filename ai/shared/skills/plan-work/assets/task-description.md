@@ -4,6 +4,8 @@
 
 **Repo:** `<verified path or URL>` · **Base branch:** `<verified branch>` (code tasks only; omit unknown values)
 
+**Delivery (code only):** <Local-only | Draft PR; desired output, not authorization>
+
 ### Goal
 <One independently verifiable outcome.>
 
