@@ -4,7 +4,7 @@
   "theme": "light/dark",
   "hideThinkingBlock": false,
   "quietStartup": true,
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.10.0",
   "outputPad": 0,
   "collapseChangelog": true,
   "autocompleteMaxVisible": 3,
@@ -41,7 +41,7 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
     "{\"source\":\"npm:pi-usage-bar\",\"scope\":\"user\"}": "0.2.4"
   }
 }

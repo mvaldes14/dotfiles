@@ -4,7 +4,7 @@
 
 **Repo:** `<verified path or URL>` · **Base branch:** `<verified branch>` (code tasks only; omit unknown values)
 
-**Delivery (code only):** <Local-only | Draft PR; desired output, not authorization>
+**Delivery (code only):** Draft PR by default when invoked through `code-task`; use Local-only only when explicitly requested.
 
 ### Goal
 <One independently verifiable outcome.>
