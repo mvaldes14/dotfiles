@@ -4,7 +4,6 @@ return {
     "rafamadriz/friendly-snippets",
     "mikavilpas/blink-ripgrep.nvim",
     "Kaiser-Yang/blink-cmp-git",
-    "Huijiro/blink-cmp-supermaven",
   },
   version = "1.*",
   opts = {
@@ -28,17 +27,12 @@ return {
       enabled = false,
     },
     sources = {
-      default = { "lsp", "path", "supermaven", "snippets", "buffer", "lazydev", "ripgrep", "git" },
+      default = { "lsp", "path", "snippets", "buffer", "lazydev", "ripgrep", "git" },
       providers = {
         lazydev = {
           name = "LazyDev",
           module = "lazydev.integrations.blink",
           score_offset = 100,
-        },
-        supermaven = {
-          name = "supermaven",
-          module = "blink-cmp-supermaven",
-          async = true,
         },
         ripgrep = {
           module = "blink-ripgrep",
