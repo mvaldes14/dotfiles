@@ -39,7 +39,6 @@ Harness-specific personas live in `ai/claude/agents/` and `ai/pi/agents/`; schem
 - `.config/tmux/`: optional tmux keybindings/plugins (custom theme source commented out).
 - `.config/nvim/`: Lua Neovim config with LSP, DAP, Treesitter, completion, Git and Obsidian integrations.
 - `.aws/config`, `.ssh/config`: cloud and SSH client settings.
-- `scripts/tmux-*`: tmux session helpers; `scripts/jws-*`: JWS helpers.
 - `Brewfile`: Homebrew CLI tools and macOS apps, including tools without repo-managed config.
 
 ## Bootstrap

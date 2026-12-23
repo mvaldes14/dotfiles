@@ -22,9 +22,8 @@ has kubie && alias kns="kubie ns"
 has obsidian && alias obs="obsidian"
 has vorpal && alias vp="vorpal"
 
-# Navigation and tmux
+# Navigation
 alias dot='cd $DOTFILES'
-# [[ -x ~/.local/bin/tmux-sessionkiller.sh ]] && alias tmks=~/.local/bin/tmux-sessionkiller.sh
 
 # Utilities
 has bat && alias cat=bat
