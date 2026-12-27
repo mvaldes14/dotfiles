@@ -61,8 +61,7 @@ automatically-unhide-macos-hidden-apps = true
     alt-shift-space = 'layout floating tiling'
 
 [[on-window-detected]]
-if.app-id = "com.superlogical.rex"
-##com.mitchellh.ghostty" # term
+if.app-id = "com.superlogical.rex" #terminal
 run = "move-node-to-workspace 1"
 
 [[on-window-detected]]
@@ -92,3 +91,12 @@ run = "move-node-to-workspace 4"
 [[on-window-detected]]
 if.app-id = "com.obsproject.obs-studio" # OBS
 run = "move-node-to-workspace 4"
+
+[[on-window-detected]]
+if.app-id = "com.openai.codex" # ChatGPT
+run = "move-node-to-workspace 1"
+
+[[on-window-detected]]
+if.app-id = "com.anthropic.claudefordesktop" # Claude
+run = "move-node-to-workspace 1"
+
